@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GYM TRACKER &ndash; Member Registration</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .role-tabs{display:flex;background:rgba(255,255,255,.06);border-radius:10px;padding:4px;margin-bottom:24px}
+    .role-tab{flex:1;text-align:center;padding:9px 0;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text-secondary);text-decoration:none;transition:all .2s}
+    .role-tab.active{background:var(--accent-green);color:#fff}
+    .role-tab.admin-tab.active{background:var(--accent-blue)}
+    .step-bar{display:flex;align-items:center;gap:0;margin-bottom:28px}
+    .step{display:flex;align-items:center;gap:8px;flex:1}
+    .step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;transition:all .3s}
+    .step-num.active{background:var(--accent-green);color:#fff}
+    .step-num.done{background:var(--accent-green);color:#fff;opacity:.7}
+    .step-num.inactive{background:rgba(255,255,255,.1);color:var(--text-secondary)}
+    .step-label{font-size:12px;font-weight:600}
+    .step-label.active{color:var(--accent-green)}
+    .step-label.done{color:var(--accent-green);opacity:.7}
+    .step-label.inactive{color:var(--text-secondary)}
+    .step-line{flex:1;height:2px;background:rgba(255,255,255,.1);margin:0 8px;border-radius:2px;transition:background .3s}
+    .step-line.done{background:var(--accent-green)}
+    .section{display:none}.section.active{display:block}
+    .plan-pick{border:2px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all .2s;margin-bottom:10px}
+    .plan-pick:hover{border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.05)}
+    .plan-pick.selected{border-color:var(--accent-green);background:rgba(16,185,129,.08)}
+    .plan-pick-price{font-size:18px;font-weight:700;color:var(--accent-green)}
+    .password-strength{height:4px;border-radius:2px;margin-top:6px;transition:all .3s}
+    .strength-text{font-size:11px;margin-top:4px}
+    .user-submit-btn{
+      background:var(--accent-green); border:none; border-radius:8px;
+      color:#fff; font-weight:600; padding:12px 20px; font-size:15px;
+      width:100%; cursor:pointer; transition:background .2s;
+    }
+    .user-submit-btn:hover{background:#059669}
+    .user-continue-btn{
+      background:var(--accent-green); border:none; border-radius:8px;
+      color:#fff; font-weight:600; padding:12px; font-size:14px;
+      width:100%; cursor:pointer; transition:background .2s;
+    }
+    .user-continue-btn:hover{background:#059669}
+  </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>💪</text></svg>">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card" style="max-width:500px">
+
+    <!-- Brand -->
+    <div class="brand-row">
+      <div class="brand-icon" style="background:var(--accent-green)">
+        <i class="bi bi-activity text-white" style="font-size:18px"></i>
+      </div>
+      <div>
+        <div class="brand-name" style="font-size:14px;letter-spacing:1px">GYM TRACKER</div>
+        <div class="brand-sub">Member Portal</div>
+      </div>
+    </div>
+
+    <!-- Role Tabs -->
+    <div class="role-tabs">
+      <a class="role-tab active" href="user-register.html">Member Sign Up</a>
+      <a class="role-tab admin-tab" href="register.html">Admin Sign Up</a>
+    </div>
+
+    <h2 class="fw-bold mb-1" style="font-size:22px">Join GYM TRACKER</h2>
+    <p class="mb-4" style="color:var(--text-secondary);font-size:13px">Create your member account and start your fitness journey</p>
+
+    <!-- Step Indicator -->
+    <div class="step-bar">
+      <div class="step">
+        <div class="step-num active" id="ms1">1</div>
+        <div class="step-label active" id="msl1">Personal</div>
+      </div>
+      <div class="step-line" id="mline1"></div>
+      <div class="step">
+        <div class="step-num inactive" id="ms2">2</div>
+        <div class="step-label inactive" id="msl2">Fitness</div>
+      </div>
+      <div class="step-line" id="mline2"></div>
+      <div class="step">
+        <div class="step-num inactive" id="ms3">3</div>
+        <div class="step-label inactive" id="msl3">Plan</div>
+      </div>
+      <div class="step-line" id="mline3"></div>
+      <div class="step">
+        <div class="step-num inactive" id="ms4">4</div>
+        <div class="step-label inactive" id="msl4">Security</div>
+      </div>
+    </div>
+
+    <form onsubmit="handleMemberRegister(event)" novalidate>
+
+      <!-- STEP 1: Personal Info -->
+      <div class="section active" id="msec1">
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label" style="font-size:13px;font-weight:600">First Name</label>
+            <input type="text" class="form-control-dark" placeholder="Priya" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label" style="font-size:13px;font-weight:600">Last Name</label>
+            <input type="text" class="form-control-dark" placeholder="Sharma" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Email Address</label>
+          <div style="position:relative">
+            <i class="bi bi-envelope" style="position:absolute;left:12px;top:12px;color:var(--text-secondary)"></i>
+            <input type="email" class="form-control-dark" style="padding-left:36px" placeholder="priya@example.com" required>
+          </div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label" style="font-size:13px;font-weight:600">Phone</label>
+            <div style="position:relative">
+              <i class="bi bi-telephone" style="position:absolute;left:12px;top:12px;color:var(--text-secondary)"></i>
+              <input type="tel" class="form-control-dark" style="padding-left:36px" placeholder="+91 98765 11111" required>
+            </div>
+          </div>
+          <div class="col-6">
+            <label class="form-label" style="font-size:13px;font-weight:600">Date of Birth</label>
+            <input type="date" class="form-control-dark" required>
+          </div>
+        </div>
+        <div class="mb-3 check-green">
+          <label class="form-check-label" style="font-size:13px;font-weight:600;margin-bottom:8px;display:block">Gender</label>
+          <div class="d-flex gap-3">
+            <div class="form-check m-0 p-0 d-flex align-items-center gap-2">
+              <input class="form-check-input m-0" type="radio" name="gender" id="gMale" value="male">
+              <label class="form-check-label" for="gMale" style="font-size:14px">Male</label>
+            </div>
+            <div class="form-check m-0 p-0 d-flex align-items-center gap-2">
+              <input class="form-check-input m-0" type="radio" name="gender" id="gFemale" value="female" checked>
+              <label class="form-check-label" for="gFemale" style="font-size:14px">Female</label>
+            </div>
+            <div class="form-check m-0 p-0 d-flex align-items-center gap-2">
+              <input class="form-check-input m-0" type="radio" name="gender" id="gOther" value="other">
+              <label class="form-check-label" for="gOther" style="font-size:14px">Other</label>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="user-continue-btn" onclick="mGoStep(2)">
+          Continue <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </div>
+
+      <!-- STEP 2: Fitness Info -->
+      <div class="section" id="msec2">
+        <div class="row g-3 mb-3">
+          <div class="col-4">
+            <label class="form-label" style="font-size:13px;font-weight:600">Height (cm)</label>
+            <input type="number" class="form-control-dark" placeholder="165" min="100" max="250">
+          </div>
+          <div class="col-4">
+            <label class="form-label" style="font-size:13px;font-weight:600">Weight (kg)</label>
+            <input type="number" class="form-control-dark" placeholder="65" min="30" max="200">
+          </div>
+          <div class="col-4">
+            <label class="form-label" style="font-size:13px;font-weight:600">Target (kg)</label>
+            <input type="number" class="form-control-dark" placeholder="58" min="30" max="200">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Fitness Goal</label>
+          <select class="form-control-dark">
+            <option value="">Select your goal...</option>
+            <option>Weight Loss</option>
+            <option>Muscle Gain</option>
+            <option>General Fitness</option>
+            <option>Endurance / Cardio</option>
+            <option>Flexibility &amp; Yoga</option>
+            <option>Athletic Performance</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Experience Level</label>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-outline-dark flex-fill exp-btn active-exp" onclick="setExp(this,'Beginner')">Beginner</button>
+            <button type="button" class="btn-outline-dark flex-fill exp-btn" onclick="setExp(this,'Intermediate')">Intermediate</button>
+            <button type="button" class="btn-outline-dark flex-fill exp-btn" onclick="setExp(this,'Advanced')">Advanced</button>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Preferred Trainer (Optional)</label>
+          <select class="form-control-dark">
+            <option value="">No preference</option>
+            <option>Rajesh Kumar &ndash; Strength &amp; Conditioning</option>
+            <option>Anita Singh &ndash; Weight Loss &amp; Cardio</option>
+            <option>Meera Patel &ndash; Yoga &amp; Flexibility</option>
+            <option>Vijay Nair &ndash; CrossFit &amp; HIIT</option>
+          </select>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn-outline-dark w-50" style="padding:12px" onclick="mGoStep(1)">
+            <i class="bi bi-arrow-left me-1"></i> Back
+          </button>
+          <button type="button" class="user-continue-btn w-50" onclick="mGoStep(3)">
+            Continue <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Membership Plan -->
+      <div class="section" id="msec3">
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Choose Your Plan</label>
+          <div class="plan-pick" onclick="selectPlan(this,'Basic')" id="planBasic">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">Basic</div>
+                <div style="font-size:12px;color:var(--text-secondary)">Gym access &middot; Locker &middot; 2 Group classes</div>
+              </div>
+              <div class="text-end">
+                <div class="plan-pick-price">&#8377;1,500</div>
+                <div style="font-size:11px;color:var(--text-secondary)">/ month</div>
+              </div>
+            </div>
+          </div>
+          <div class="plan-pick selected" onclick="selectPlan(this,'Standard')" id="planStandard">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">Standard <span style="font-size:11px;background:rgba(16,185,129,.2);color:var(--accent-green);border-radius:4px;padding:2px 8px;margin-left:6px">Popular</span></div>
+                <div style="font-size:12px;color:var(--text-secondary)">Gym access &middot; Locker &middot; 5 Classes &middot; 1 PT session</div>
+              </div>
+              <div class="text-end">
+                <div class="plan-pick-price">&#8377;2,500</div>
+                <div style="font-size:11px;color:var(--text-secondary)">/ month</div>
+              </div>
+            </div>
+          </div>
+          <div class="plan-pick" onclick="selectPlan(this,'Premium')" id="planPremium">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">Premium</div>
+                <div style="font-size:12px;color:var(--text-secondary)">Unlimited access &middot; All classes &middot; 4 PT &middot; Diet plan</div>
+              </div>
+              <div class="text-end">
+                <div class="plan-pick-price">&#8377;4,500</div>
+                <div style="font-size:11px;color:var(--text-secondary)">/ month</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Billing Cycle</label>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-outline-dark flex-fill bill-btn active-bill" onclick="setBill(this,'Monthly')">Monthly</button>
+            <button type="button" class="btn-outline-dark flex-fill bill-btn" onclick="setBill(this,'Quarterly')">Quarterly <span style="font-size:10px;color:var(--accent-green)">Save 10%</span></button>
+            <button type="button" class="btn-outline-dark flex-fill bill-btn" onclick="setBill(this,'Yearly')">Yearly <span style="font-size:10px;color:var(--accent-green)">Save 20%</span></button>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn-outline-dark w-50" style="padding:12px" onclick="mGoStep(2)">
+            <i class="bi bi-arrow-left me-1"></i> Back
+          </button>
+          <button type="button" class="user-continue-btn w-50" onclick="mGoStep(4)">
+            Continue <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Security -->
+      <div class="section" id="msec4">
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Password</label>
+          <div style="position:relative">
+            <i class="bi bi-lock" style="position:absolute;left:12px;top:12px;color:var(--text-secondary)"></i>
+            <input type="password" id="memPass" class="form-control-dark" style="padding-left:36px;padding-right:42px"
+                   placeholder="Create a strong password" oninput="mCheckStr(this.value)" required>
+            <button type="button" onclick="togglePwd('memPass','eyeM')"
+                    style="position:absolute;right:12px;top:10px;background:none;border:none;color:var(--text-secondary);cursor:pointer">
+              <i id="eyeM" class="bi bi-eye"></i>
+            </button>
+          </div>
+          <div class="password-strength" id="mStrBar" style="background:rgba(255,255,255,.1);width:100%"></div>
+          <div class="strength-text" id="mStrTxt" style="color:var(--text-secondary)">Enter a password</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Confirm Password</label>
+          <div style="position:relative">
+            <i class="bi bi-lock-fill" style="position:absolute;left:12px;top:12px;color:var(--text-secondary)"></i>
+            <input type="password" id="memPass2" class="form-control-dark" style="padding-left:36px;padding-right:42px"
+                   placeholder="Repeat your password" required>
+            <button type="button" onclick="togglePwd('memPass2','eyeM2')"
+                    style="position:absolute;right:12px;top:10px;background:none;border:none;color:var(--text-secondary);cursor:pointer">
+              <i id="eyeM2" class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="mb-4 check-green">
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="mTerms" required>
+            <label class="form-check-label" for="mTerms" style="font-size:13px;color:var(--text-secondary)">
+              I agree to the <a href="#" style="color:var(--accent-green)">Terms of Service</a> and
+              <a href="#" style="color:var(--accent-green)">Privacy Policy</a>
+            </label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="mUpdates">
+            <label class="form-check-label" for="mUpdates" style="font-size:13px;color:var(--text-secondary)">
+              Send me workout tips and updates
+            </label>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn-outline-dark w-50" style="padding:12px" onclick="mGoStep(3)">
+            <i class="bi bi-arrow-left me-1"></i> Back
+          </button>
+          <button type="submit" class="user-submit-btn w-50">
+            <i class="bi bi-check-circle me-1"></i> Join Now!
+          </button>
+        </div>
+      </div>
+
+    </form>
+
+    <p class="text-center mt-4" style="font-size:13px;color:var(--text-secondary)">
+      Already a member?
+      <a href="user-login.html" style="color:var(--accent-green);text-decoration:none;font-weight:600">Sign In</a>
+    </p>
+  </div>
+</div>
+
+<script>
+let mStep = 1;
+let selectedPlan = 'Standard';
+
+function mGoStep(n) {
+  document.getElementById('msec' + mStep).classList.remove('active');
+  document.getElementById('msec' + n).classList.add('active');
+  mStep = n;
+  const total = 4;
+  for (let i = 1; i <= total; i++) {
+    const num = document.getElementById('ms'+i);
+    const lbl = document.getElementById('msl'+i);
+    if (i < n) {
+      num.className = 'step-num done'; num.innerHTML = '<i class="bi bi-check"></i>';
+      lbl.className = 'step-label done';
+    } else if (i === n) {
+      num.className = 'step-num active'; num.textContent = i;
+      lbl.className = 'step-label active';
+    } else {
+      num.className = 'step-num inactive'; num.textContent = i;
+      lbl.className = 'step-label inactive';
+    }
+    if (i < total) {
+      document.getElementById('mline'+i).style.background = i < n ? 'var(--accent-green)' : 'rgba(255,255,255,.1)';
+    }
+  }
+}
+
+function selectPlan(el, name) {
+  document.querySelectorAll('.plan-pick').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlan = name;
+}
+
+function setExp(el, val) {
+  document.querySelectorAll('.exp-btn').forEach(b => { b.classList.remove('active-exp'); b.style.borderColor=''; b.style.color=''; });
+  el.classList.add('active-exp');
+  el.style.borderColor = 'var(--accent-green)';
+  el.style.color = 'var(--accent-green)';
+}
+
+function setBill(el, val) {
+  document.querySelectorAll('.bill-btn').forEach(b => { b.classList.remove('active-bill'); b.style.borderColor=''; b.style.color=''; });
+  el.classList.add('active-bill');
+  el.style.borderColor = 'var(--accent-green)';
+  el.style.color = 'var(--accent-green)';
+}
+
+function mCheckStr(val) {
+  const bar = document.getElementById('mStrBar');
+  const txt = document.getElementById('mStrTxt');
+  if (!val) { bar.style.background='rgba(255,255,255,.1)'; bar.style.width='100%'; txt.textContent='Enter a password'; txt.style.color='var(--text-secondary)'; return; }
+  let score = 0;
+  if (val.length >= 8) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  const levels = [{w:'25%',c:'#ef4444',t:'Weak'},{w:'50%',c:'#f59e0b',t:'Fair'},{w:'75%',c:'#3b82f6',t:'Good'},{w:'100%',c:'#10b981',t:'Strong'}];
+  const l = levels[score-1] || levels[0];
+  bar.style.background = l.c; bar.style.width = l.w;
+  txt.textContent = l.t + ' password'; txt.style.color = l.c;
+}
+
+function togglePwd(id, iconId) {
+  const i = document.getElementById(id);
+  const ic = document.getElementById(iconId);
+  i.type = i.type === 'password' ? 'text' : 'password';
+  ic.className = i.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+}
+
+async function handleMemberRegister(e) {
+  e.preventDefault();
+  const password = document.getElementById('memPass').value;
+  const passwordConfirm = document.getElementById('memPass2').value;
+  if (password !== passwordConfirm) {
+    alert('Passwords do not match!'); return;
+  }
+
+  const firstName = document.querySelector('input[placeholder="Priya"]').value;
+  const lastName = document.querySelector('input[placeholder="Sharma"]').value;
+  const email = document.querySelector('input[type="email"]').value;
+  const phone = document.querySelector('input[type="tel"]').value;
+  const dob = document.querySelector('input[type="date"]').value;
+  const gender = document.querySelector('input[name="gender"]:checked')?.value || 'female';
+  
+  const height = parseFloat(document.querySelector('input[placeholder="165"]').value || '165');
+  const weight = parseFloat(document.querySelector('input[placeholder="65"]').value || '65');
+  const target = parseFloat(document.querySelector('input[placeholder="58"]').value || '58');
+  const goal = document.querySelector('select').value;
+  const experience = document.querySelector('.active-exp')?.textContent || 'Beginner';
+
+  const bodyData = {
+    firstName: firstName,
+    lastName: lastName,
+    email: email,
+    phone: phone,
+    password: password,
+    role: "MEMBER",
+    dateOfBirth: dob,
+    gender: gender,
+    heightCm: height,
+    weightKg: weight,
+    targetWeightKg: target,
+    fitnessGoal: goal,
+    experienceLevel: experience
+  };
+
+  try {
+    const res = await fetch('http://localhost:8080/api/users/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(bodyData)
+    });
+
+    if (res.ok) {
+      const user = await res.json();
+      const userDetails = {
+        id: user.id,
+        name: user.firstName + ' ' + user.lastName,
+        initials: user.firstName.substring(0, 1) + user.lastName.substring(0, 1),
+        plan: selectedPlan,
+        trainer: document.querySelectorAll('select')[1]?.value || 'Anita Singh',
+        goal: user.fitnessGoal,
+        weight: user.weightKg,
+        target: user.targetWeightKg,
+        age: 28,
+        height: user.heightCm,
+        experience: user.experienceLevel
+      };
+      localStorage.setItem('gymTrackerUser', JSON.stringify(userDetails));
+      window.location.href = 'user-dashboard.html';
+    } else {
+      const err = await res.json();
+      alert(err.error || 'Registration failed');
+    }
+  } catch (err) {
+    alert('Failed to connect to registration server.');
+  }
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GYM TRACKER &ndash; Admin Registration</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .role-tabs{display:flex;background:rgba(255,255,255,.06);border-radius:10px;padding:4px;margin-bottom:24px}
+    .role-tab{flex:1;text-align:center;padding:9px 0;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text-secondary);text-decoration:none;transition:all .2s}
+    .role-tab.active{background:var(--accent-blue);color:#fff}
+    .role-tab.user-tab.active{background:var(--accent-green)}
+    .step-bar{display:flex;align-items:center;gap:0;margin-bottom:28px}
+    .step{display:flex;align-items:center;gap:8px;flex:1}
+    .step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;transition:all .3s}
+    .step-num.active{background:var(--accent-blue);color:#fff}
+    .step-num.done{background:var(--accent-green);color:#fff}
+    .step-num.inactive{background:rgba(255,255,255,.1);color:var(--text-secondary)}
+    .step-label{font-size:12px;font-weight:600}
+    .step-label.active{color:var(--accent-blue)}
+    .step-label.done{color:var(--accent-green)}
+    .step-label.inactive{color:var(--text-secondary)}
+    .step-line{flex:1;height:2px;background:rgba(255,255,255,.1);margin:0 8px;border-radius:2px;transition:background .3s}
+    .step-line.done{background:var(--accent-green)}
+    .section{display:none}.section.active{display:block}
+    .password-strength{height:4px;border-radius:2px;margin-top:6px;transition:all .3s}
+    .strength-text{font-size:11px;margin-top:4px}
+  </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>💪</text></svg>">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card" style="max-width:500px">
+
+    <!-- Brand -->
+    <div class="brand-row">
+      <div class="brand-icon"><i class="bi bi-activity text-white" style="font-size:18px"></i></div>
+      <div>
+        <div class="brand-name" style="font-size:14px;letter-spacing:1px">GYM TRACKER</div>
+        <div class="brand-sub">Admin Portal</div>
+      </div>
+    </div>
+
+    <!-- Role Tabs -->
+    <div class="role-tabs">
+      <a class="role-tab user-tab" href="user-register.html">Member Sign Up</a>
+      <a class="role-tab active" href="register.html">Admin Sign Up</a>
+    </div>
+
+    <h2 class="fw-bold mb-1" style="font-size:22px">Create Admin Account</h2>
+    <p class="mb-4" style="color:var(--text-secondary);font-size:13px">Register as a gym administrator or staff member</p>
+
+    <!-- Step Indicator -->
+    <div class="step-bar">
+      <div class="step">
+        <div class="step-num active" id="s1">1</div>
+        <div class="step-label active" id="sl1">Personal</div>
+      </div>
+      <div class="step-line" id="line1"></div>
+      <div class="step">
+        <div class="step-num inactive" id="s2">2</div>
+        <div class="step-label inactive" id="sl2">Role</div>
+      </div>
+      <div class="step-line" id="line2"></div>
+      <div class="step">
+        <div class="step-num inactive" id="s3">3</div>
+        <div class="step-label inactive" id="sl3">Security</div>
+      </div>
+    </div>
+
+    <form onsubmit="handleAdminRegister(event)">
+
+      <!-- STEP 1: Personal Info -->
+      <div class="section active" id="sec1">
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label" style="font-size:13px;font-weight:600">First Name</label>
+            <input type="text" class="form-control-dark" placeholder="Hari" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label" style="font-size:13px;font-weight:600">Last Name</label>
+            <input type="text" class="form-control-dark" placeholder="Prasath" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Email Address</label>
+          <div style="position:relative">
+            <i class="bi bi-envelope" style="position:absolute;left:12px;top:12px;color:var(--text-secondary)"></i>
+            <input type="email" class="form-control-dark" style="padding-left:36px" placeholder="admin@gymtracker.in" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Phone Number</label>
+          <div style="position:relative">
+            <i class="bi bi-telephone" style="position:absolute;left:12px;top:12px;color:var(--text-secondary)"></i>
+            <input type="tel" class="form-control-dark" style="padding-left:36px" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+        <button type="button" class="btn-primary-dark w-100" style="font-size:14px;padding:12px" onclick="goStep(2)">
+          Continue <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </div>
+
+      <!-- STEP 2: Role & Gym Info -->
+      <div class="section" id="sec2">
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Admin Role</label>
+          <select class="form-control-dark">
+            <option value="">Select your role...</option>
+            <option>Gym Owner</option>
+            <option>Manager</option>
+            <option>Receptionist</option>
+            <option>Trainer (Admin Access)</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Gym / Branch Name</label>
+          <div style="position:relative">
+            <i class="bi bi-building" style="position:absolute;left:12px;top:12px;color:var(--text-secondary)"></i>
+            <input type="text" class="form-control-dark" style="padding-left:36px" placeholder="FitZone Chennai" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Admin Access Code</label>
+          <div style="position:relative">
+            <i class="bi bi-shield-lock" style="position:absolute;left:12px;top:12px;color:var(--text-secondary)"></i>
+            <input type="text" class="form-control-dark" style="padding-left:36px" placeholder="Enter code provided by gym owner" required>
+          </div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:5px">
+            <i class="bi bi-info-circle me-1"></i>Contact the gym owner for this code
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn-outline-dark w-50" style="padding:12px" onclick="goStep(1)">
+            <i class="bi bi-arrow-left me-1"></i> Back
+          </button>
+          <button type="button" class="btn-primary-dark w-50" style="font-size:14px;padding:12px" onclick="goStep(3)">
+            Continue <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Security -->
+      <div class="section" id="sec3">
+        <div class="mb-3">
+          <label class="form-label" style="font-size:13px;font-weight:600">Password</label>
+          <div style="position:relative">
+            <i class="bi bi-lock" style="position:absolute;left:12px;top:12px;color:var(--text-secondary)"></i>
+            <input type="password" id="adminPass" class="form-control-dark" style="padding-left:36px;padding-right:42px"
+                   placeholder="Create a strong password" oninput="checkStrength(this.value,'admin')" required>
+            <button type="button" onclick="togglePwd('adminPass','eyeA')"
+                    style="position:absolute;right:12px;top:10px;background:none;border:none;color:var(--text-secondary);cursor:pointer">
+              <i id="eyeA" class="bi bi-eye"></i>
+            </button>
+          </div>
+          <div class="password-strength" id="strBarA" style="background:rgba(255,255,255,.1)"></div>
+          <div class="strength-text" id="strTxtA" style="color:var(--text-secondary)">Enter a password</div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" style="font-size:13px;font-weight:600">Confirm Password</label>
+          <div style="position:relative">
+            <i class="bi bi-lock-fill" style="position:absolute;left:12px;top:12px;color:var(--text-secondary)"></i>
+            <input type="password" id="adminPass2" class="form-control-dark" style="padding-left:36px;padding-right:42px"
+                   placeholder="Repeat your password" required>
+            <button type="button" onclick="togglePwd('adminPass2','eyeA2')"
+                    style="position:absolute;right:12px;top:10px;background:none;border:none;color:var(--text-secondary);cursor:pointer">
+              <i id="eyeA2" class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="mb-4">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="terms" required>
+            <label class="form-check-label" for="terms" style="font-size:13px;color:var(--text-secondary)">
+              I agree to the <a href="#" style="color:var(--accent-blue)">Terms of Service</a> and
+              <a href="#" style="color:var(--accent-blue)">Privacy Policy</a>
+            </label>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn-outline-dark w-50" style="padding:12px" onclick="goStep(2)">
+            <i class="bi bi-arrow-left me-1"></i> Back
+          </button>
+          <button type="submit" class="btn-primary-dark w-50" style="font-size:14px;padding:12px">
+            <i class="bi bi-check-circle me-1"></i> Create Account
+          </button>
+        </div>
+      </div>
+
+    </form>
+
+    <p class="text-center mt-4" style="font-size:13px;color:var(--text-secondary)">
+      Already have an account?
+      <a href="login.html" style="color:var(--accent-blue);text-decoration:none;font-weight:600">Admin Sign In</a>
+    </p>
+  </div>
+</div>
+
+<script>
+let adminStep = 1;
+
+function goStep(n) {
+  document.getElementById('sec' + adminStep).classList.remove('active');
+  document.getElementById('sec' + n).classList.add('active');
+  adminStep = n;
+  [1,2,3].forEach(i => {
+    const num = document.getElementById('s'+i);
+    const lbl = document.getElementById('sl'+i);
+    if (i < n) {
+      num.className = 'step-num done'; num.innerHTML = '<i class="bi bi-check"></i>';
+      lbl.className = 'step-label done';
+    } else if (i === n) {
+      num.className = 'step-num active'; num.textContent = i;
+      lbl.className = 'step-label active';
+    } else {
+      num.className = 'step-num inactive'; num.textContent = i;
+      lbl.className = 'step-label inactive';
+    }
+    if (i < 3) {
+      document.getElementById('line'+i).style.background = i < n ? 'var(--accent-green)' : 'rgba(255,255,255,.1)';
+    }
+  });
+}
+
+function checkStrength(val, prefix) {
+  const bar = document.getElementById('strBar'+prefix.charAt(0).toUpperCase()+prefix.slice(1));
+  const txt = document.getElementById('strTxt'+prefix.charAt(0).toUpperCase()+prefix.slice(1));
+  if (!val) { bar.style.background='rgba(255,255,255,.1)'; bar.style.width='100%'; txt.textContent='Enter a password'; txt.style.color='var(--text-secondary)'; return; }
+  let score = 0;
+  if (val.length >= 8) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  const levels = [{w:'25%',c:'#ef4444',t:'Weak'},{w:'50%',c:'#f59e0b',t:'Fair'},{w:'75%',c:'#3b82f6',t:'Good'},{w:'100%',c:'#10b981',t:'Strong'}];
+  const l = levels[score-1] || levels[0];
+  bar.style.background = l.c; bar.style.width = l.w;
+  txt.textContent = l.t + ' password'; txt.style.color = l.c;
+}
+
+function togglePwd(id, iconId) {
+  const i = document.getElementById(id);
+  const ic = document.getElementById(iconId);
+  i.type = i.type === 'password' ? 'text' : 'password';
+  ic.className = i.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+}
+
+function handleAdminRegister(e) {
+  e.preventDefault();
+  const p1 = document.getElementById('adminPass').value;
+  const p2 = document.getElementById('adminPass2').value;
+  if (p1 !== p2) { alert('Passwords do not match!'); return; }
+  window.location.href = 'dashboard.html';
+}
+</script>
+</body>
+</html>
+
